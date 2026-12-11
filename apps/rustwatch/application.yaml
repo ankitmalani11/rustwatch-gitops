@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: rustwatch
+  namespace: argocd
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/ankitmalani11/rustwatch-gitops.git
+    targetRevision: main
+    path: charts/rustwatch
+    helm:
+      releaseName: rustwatch
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: rustwatch
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

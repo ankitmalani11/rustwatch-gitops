@@ -1,0 +1,36 @@
+backend:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/ankitmalani11/rustwatch-backend
+    tag: latest
+    pullPolicy: Always
+  port: 8080
+  checkIntervalSeconds: "30"
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+frontend:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/ankitmalani11/rustwatch-frontend
+    tag: latest
+    pullPolicy: Always
+  containerPort: 8080
+  servicePort: 80
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
+
+postgres:
+  image: postgres:17
+  storageClass: local-path
+  storage: 5Gi
