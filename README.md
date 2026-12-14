@@ -143,6 +143,7 @@ Detailed implementation guides:
 | [Prerequisites](docs/prerequisites.md) | Required tools, versions and environment setup |
 | [Deployment Guide](docs/deployment-guide.md) | kind cluster, Argo CD, secrets and application deployment |
 | [CI/CD Guide](docs/ci-cd-guide.md) | GitHub Actions, Trivy, GHCR and release automation |
+| [GitOps Guide](docs/gitops-guide.md) | Helm, Argo CD, automated synchronization and GitOps releases |
 | [Monitoring Guide](docs/monitoring-guide.md) | Prometheus, Grafana, queries and dashboards |
 
 ## Project Screenshots
